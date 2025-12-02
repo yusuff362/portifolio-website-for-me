@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My portfolio</title>
+    <link rel="stylesheet" href="portfolio.css">
+    <style>
+
+:root{
+    --speed: 22s;               /* adjust animation duration (lower = faster) */
+    --opacity: 0.06;           /* background text opacity */
+    --font-size: 9vw;         /* big background text size (responsive) */
+    --text: "my name is Olayinka — "; /* change this to your phrase */
+  }
+
+  /* page layout for demo */
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:#0c0f13;
+    color:#fff;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  /* Background ticker wrapper (fills the page) */
+  .bg-ticker{
+    position:fixed;
+    inset:0;                  /* top:0;right:0;bottom:0;left:0 */
+    z-index:0;                /* behind normal content (content should be z-index:1 or auto) */
+    display:flex;
+    align-items:center;       /* vertical placement of ticker; change to top/ bottom if needed */
+    pointer-events:none;      /* allow clicks through the ticker */
+    mix-blend-mode:normal;
+    overflow:hidden;
+  }
+
+  /* the moving track */
+  .ticker-track{
+    white-space:nowrap;
+    will-change:transform;
+    display:inline-block;
+    opacity:var(--opacity);
+    filter: blur(.2px) contrast(.95);
+    transform:translate3d(0,0,0);
+    animation: scroll var(--speed) linear infinite;
+    font-weight:700;
+    font-size:var(--font-size);
+    text-transform:lowercase;
+    letter-spacing:0.08em;
+    color:#ffffff;            /* background text color */
+    padding-left:2vw;         /* small left gap */
+  }
+
+  /* we duplicate the content in HTML (two copies) to make seamless loop */
+  .ticker-item{
+    display:inline-block;
+    padding-right:6vw;        /* gap between repeats */
+  }
+
+  /* bring page content above the ticker */
+  .content{
+    position:relative;
+    z-index:1;
+    padding:48px;
+    max-width:900px;
+    margin:0 auto;
+  }
+
+  /* animation - shift left by 50% of the track (works with duplicated content) */
+  @keyframes scroll{
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* small responsiveness tweaks */
+  @media (min-width:1200px){
+    :root{ --font-size:7vw; }
+  }
+  @media (max-width:480px){
+    :root{ --font-size:14vw; --speed:18s; }
+    .ticker-track{ filter: blur(.5px); }
+  }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+    <div class="header-container">
+
+        <!-- Left: Name + Role -->
+        <div class="header-left">
+            <h2 class="header-name">Abdulbasit</h2>
+            <p class="header-role">Web Developer & Web Designer</p>
+        </div>
+
+        <!-- Center: Navigation -->
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Right: Resume Button -->
+        <a href="resume.pdf" class="resume-btn">Resume</a>
+
+    </div>
+</header>
+
+ <div class="bg-ticker" aria-hidden="true">
+    <!-- Put two identical sequences, so shifting -50% creates a seamless infinite loop -->
+    <div class="ticker-track">
+      <span class="ticker-item">  <!-- fallback -->
+      <!-- real repeated content: repeat the same <span> many times for long track -->
+      <span class="ticker-item"> YUSUFF </span>
+      <span class="ticker-item">ABDULBASIT </span>
+      <span class="ticker-item">OLAYINKA </span>
+      <span class="ticker-item">WEB </span>
+      <span class="ticker-item">DEVELOPER</span>
+
+      <!-- duplicate sequence for seamless looping -->
+      <span class="ticker-item">AM </span>
+      <span class="ticker-item">EXCITED </span>
+      <span class="ticker-item">TO CREATE AMAZING WEBSITES FOR YOU </span>
+      <span class="ticker-item"> </span>
+      <span class="ticker-item"></span>
+    </div> 
+  </div>
+
+
+
+    <!-- section 0ne -->
+    <section class="section-1"> 
+        <main class="sub-sect-1">
+<p> Hi, Myself</p>
+<br>
+<h1 id="typing-name"></h1>
+<h3>I'm a <span> Web Developer!</span> </h3>
+ <p> i'm a passionate Frontend Web Developer focused on creating <br>
+    responsive, user-friendly interfaces. Skilled in HTML,CSS, <br>
+    JavaScript,and modern frameworks to bring designs to life. <br>Break down the complex user experience problems to  <br>
+create intergrity focused solutions that connect several people.</p>
+<div class="stickers">
+   <div><img src="icons8_instagram_logo_26px_1.png" alt=""></div>
+   <div> <img src="icons8_tiktok_50px.png" alt=""></div>
+    <div><img src="icons8_twitter_30px_1.png" alt=""></div>
+    <div><img src="icons8_github_30px_1.png" alt=""></div>
+</div>
+<button> <a href=" https://docs.google.com/document/d/1GjajKyuPDoMaZd7Zyg8L-2nCRXJYAwtV/edit?usp=sharing&ouid=114284674980757833100&rtpof=true&sd=true ">Download CV</a></button>
+</main>
+
+
+<main class="sub-sect-2">
+    <img src="my photo.PNG" alt="">
+</main>
+    </section>
+
+    <!-- section 2 -->
+<section class="section-2">
+<h1>ABOUT <span>ME</span></h1>
+<p>I'm a passionate web developer and designer with expertise in creating <br>
+beautiful and functional websites that deliver exceptional user experiences.</p>
+<div class="xoo">
+<main class="photo">
+    <img src="my photo.PNG" alt="">
+</main>
+<main class="count">
+    <h2>I'm Yusuff Abdulbasit</h2>
+    <p>i'm  a detail-oriented developer who enjoys turning ideas into <br>
+    visually appealing,interactive web experiences.My work focuses on <br>
+building responsive and accessible applications that adapt <br>
+<br>
+perfectly to any device or screen size.
+<br>
+I love solving problems,exploring new technologies,and creating <br>
+designs that blend functionality with great user experience.My aim <br>
+is to deliver digital solutions that are both beautiful and impactful. </p>
+<main class="projects">
+<div>
+    <h1>20+</h1>
+    <p>Projects Completed</p>
+</div>
+<div>
+    <h1>10+</h1>
+    <p>Happy Clients</p>
+</div>
+</main>
+<button><a href="assets/cv/ope CV.docx" target="_blank">Download Resume</a></button>
+</main>
+</main>
+</div>
+</section>
+
+<!-- section 3 -->
+<section class="section-3">
+<h1>EXPERIENCE & EDUCATION </h1>
+<main class="sreen">
+    <div>
+        <img src="graud.png" alt="">
+        <main>
+            <h3>WEB DEVELOPER- FREELANCE PROJECTS</h3>
+            <p>Designed and build responsive websites using <br>
+            HTML5, CSS, Javascript, and modern web tools. <br>
+        I creates landing pages,portfolio websites and <br> managed muiltiple projects. <br>
+    While improving my developnemt skills daily. </p>
+        </main>
+    </div>
+    <div>
+        <img src="graud.png" alt="">
+        <main>
+            <h3>HND IN COMPUTER SCIENCE- (IGBAJO POLYTHENIC IREE )</h3>
+            <p>
+            Grauduated with Higher National Diploma in Computer Science. <br> Studied programming fundamentals, <br> networking,software developnment 
+        Worked on projects <br> that strengthened my logical thinking and problem-solving abilities. </p>
+        </main>
+    </div>
+</main>
+
+    <div class="guad">
+        <img src="graud.png" alt="">
+        <main>
+            <h3>DIPLOMA IN INFOMATION TECHNOLOGY- MICROGOLD COLLEGE OF TECHNOLOGY </h3>
+            <p> Completed a Diploma in IT,learning <br>foundational computer operations,office <br> specializationin web developnemt,<br>
+                programming languages
+            office applications,software technologies. </p>
+        </main>
+    </div>
+</section>
+<!-- section 4 -->
+
+<section class="skills-section" id="skills">
+    <h2>MY <span>SKILLS</span></h2>
+    <p class="subtitle">Technologies and tools I use to create amazing projects</p>
+<div class="showBars">
+    <div class="skills-container">
+
+        <!-- Frontend -->
+        <div class="skill-card">
+            <h3><i data-feather="code"></i> Frontend Development</h3>
+
+            <p>HTML5</p>
+            <div class="fill" style="width:95%;"></div>
+
+            <p>CSS3</p>
+            <div class="fill" style="width:90%;"></div>
+
+            <p>JavaScript</p>
+            <div class="fill" style="width:70%;"></div>
+        </div>
+
+        <!-- UI/UX -->
+        <div class="skill-card">
+            <h3><i data-feather="pen-tool"></i> Web Design</h3>
+
+            <p>Mock up</p>
+            <div class="fill"  style="width: 90%;"></div>
+
+            <p>Figma</p>
+            <div class="fill"  style="width: 80%;"></div>
+
+            <p>Abode XD</p>
+            <div class="fill" style="width:90%;"></div>
+        </div>
+
+        <!-- Backend -->
+        <div class="skill-card">
+            <h3><i data-feather="server"></i> Backend & Tools</h3>
+
+            <p>Jquery</p>
+            <div class="fill"  style="width: 80%;"></div>
+            <p>React</p>
+            <div class="fill" style="width:60%;"></div>
+
+            <p>Git & GitHub</p>
+            <div class="fill" style="width:80%;"></div></div>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+<!-- for the list -->
+ <main class="icon">
+    <div>
+        <img src="icons8_html_5_50px.png" alt="">
+        <h4>HTML5</h4>
+    </div>
+    <div>
+        <img src="icons8_css3_30px.png" alt="">
+        <h4>CSS3</h4>
+    </div>
+    <div>
+        <img src="icons8_javascript_logo_50px.png" alt="">
+        <h4>Javascript</h4>
+    </div>
+    <div>
+        <img src="icons8_github_50px.png" alt="">
+        <h4>Github</h4>
+    </div>
+    <div>
+        <img src="icons8_react_native_50px.png" alt="">
+        <h4>React</h4>
+    </div>
+ </main>
+ </section>
+ <!-- for asection 5 -->
+<h1 class="seven">MY SERVICES</h1>
+ <section class="section-7">
+    <main class="web">
+        <img src="icons8_greater_30px.png" alt="">
+        <h3>Web Development</h3>
+        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Qui omnis unde perferendis! Fugit eaque molestias est dignissimos, officia magni suscipit, a quaerat modi, qui unde id illo itaque sapiente. Nobis!</p>
+        <button>Read More</button>
+    </main>
+    <main class="ui">
+        <img src="icons8_paint_palette_50px.png" alt="">
+        <h3>Ui/Ux Design</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur libero nam debitis autem nihil dolor officiis voluptas modi omnis facere atque consectetur tempore suscipit harum beatae, culpa fuga rep.</p>
+        <button>Read More</button>
+    </main>
+    <main class="gra">
+        <img src="icons8_paint_palette_with_brush_32px.png" alt="">
+        <h3>Graphic Design</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla ut minima maxime accusantium labore! Inventore, eligendi mollitia optio quaerat sequi possimus modi deleniti autem, maiores !</p>
+        <button>Read More</button>
+    </main>
+ </section>
+ <!-- section 5 -->
+  <section class="section-8">
+    <h1>LASTEST <span>PROJECTS</span></h1>
+    <main class="pro">
+        <img src="doo.png" alt="">
+        <img src="coder.jpg" alt="">
+        <img src="ui.jpg" alt="">
+    </main>
+    <main class="seo">
+<img src="school.jpg" alt="">
+<img src="ux.jpg" alt="">
+<img src="dash.jpg" alt="">
+    </main>
+  </section>
+  <!-- section 9 -->
+   <section id="contact" class="contact-section">
+    <h2>GET IN  <span>TOUCH</span></h2>
+<p>Have a project idea or collaboration in mind? Let's connect, I'd love to hear from you.</p>
+    <div class="contact-box">
+        <form id="contactForm">
+
+            <div class="row">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="email" id="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="row">
+                <input type="text" id="subject" placeholder="Your Subject" required>
+                <input type="text" id="phone" placeholder="Email Subject">
+            </div>
+
+            <textarea id="message" placeholder="Your Message..." required></textarea>
+
+            <button type="submit" class="btn">Send Message</button>
+
+        </form>
+    </div>
+</section>
+
+
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-left">
+            <h2 class="footer-logo">    Abdulbasit</h2>
+            <p class="footer-tag">Showcasing My Work</p>
+        </div>
+
+        <ul class="footer-menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#last projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="footer-social">
+            <a href="#"><img src="icons8_instagram_logo_26px_1.png" alt="fb"></a>
+            <a href="#"><img src="icons8_tiktok_50px.png" alt="tw"></a>
+            <a href="#"><img src="icons8_github_30px_1.png" alt="gh"></a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 Abdulbasit• All rights reserved
+    </div>
+</footer>
+
+
+
+</body>
+<script src="portfolio.js"></script>
+</html>
